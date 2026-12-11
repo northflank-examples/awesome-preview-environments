@@ -49,6 +49,7 @@ Database tools that create per-preview databases by branching, cloning or seedin
 | Tool | Engine | How a preview DB is made | Per-PR automation | Runs on |
 | --- | --- | --- | --- | --- |
 | DBLab Engine (Postgres.ai) | Postgres | Thin clone (copy-on-write via ZFS/LVM2) | CI via DB Migration Checker GitHub Action (push-triggered) | Self-hosted (on-prem or cloud) |
+| Layerbase | 17 engines including MySQL, Redis, FerretDB and DocumentDB | Copy-on-write on branch-ready storage. Full file copies for SQLite and DuckDB. | Vercel per-branch mode | Managed |
 | Neon | Postgres | Copy-on-write branch (full data or schema-only) | GitHub Actions (create/delete/schema-diff); Vercel integrations | Managed (AWS regions) |
 | PlanetScale | MySQL (Vitess) and Postgres | Schema-only branch; data branch restored from backup | DIY: pscale CLI in GitHub Actions (setup-pscale-action) | Managed; PlanetScale Managed in your AWS/GCP/Azure |
 | Prisma Postgres | Postgres 17 | New empty database per PR, migrated and seeded | GitHub Actions guide; Prisma Compute branch previews | Managed |
@@ -80,6 +81,30 @@ Caveats:
 
 - Clones are aimed at dev/test and CI; the documented migration-checker trigger is a push event, not a PR preview lifecycle (https://postgres.ai/docs/database-lab/db-migration-checker).
 - Primary repo is on GitLab (https://gitlab.com/postgres-ai/database-lab); GitHub is a mirror.
+
+<a id="layerbase"></a>
+
+### Layerbase
+
+Layerbase can give each Git branch a writable database for its Vercel previews, including MySQL, Redis and MongoDB-compatible engines.
+
+[Preview docs](https://layerbase.com/docs/integrations/vercel) · [Website](https://layerbase.com) · Last verified 2026-12-10
+
+|  | Value | Evidence |
+| --- | --- | --- |
+| **Engine** | 17 engines including MySQL, Redis, FerretDB and DocumentDB | “Branching is available for these 17 engines: PostgreSQL, MySQL, MariaDB, Redis, Valkey, FerretDB, DocumentDB” [source](https://layerbase.com/docs/cloud/branching) |
+| **How a preview DB is made** | Copy-on-write on branch-ready storage. Full file copies for SQLite and DuckDB. | “A branch then shares data with its parent until the two diverge ... SQLite and DuckDB are the exception: their branches are always full copies of the database file.” [source](https://layerbase.com/docs/cloud/branching) |
+| **Per-PR automation** | Vercel per-branch mode | “per-branch mode, where each git branch gets a database branch of its own” [source](https://layerbase.com/docs/integrations/vercel) |
+| **Cleanup** | Deleting a Vercel mapping keeps its staging database. Manual deletion is available. | “Your production variable and the Layerbase staging branch are left untouched” [source](https://layerbase.com/docs/integrations/vercel) |
+| **Data** | Writable parent data | “A Layerbase database branch is a full, writable copy of its parent.” [source](https://layerbase.com/docs/integrations/vercel) |
+| **Runs on** | Managed | “Layerbase hosts a complete database platform for you at a flat monthly fee” [source](https://layerbase.com/pricing) |
+| **License** | Proprietary | Hosted service. |
+| **Pricing** | Flat monthly plans | “every plan is a flat monthly price” [source](https://layerbase.com/pricing) |
+
+Caveats:
+
+- The default Vercel mapping shares a staging branch. A database per Git branch requires per-branch mode.
+- CouchDB and TigerBeetle do not support Cloud branching.
 
 <a id="neon"></a>
 

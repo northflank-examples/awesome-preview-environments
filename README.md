@@ -8,7 +8,7 @@ A curated list of preview environment platforms, open-source tools, tutorials an
 - **[Examples](#examples):** full-stack previews with a Northflank preview blueprint, plus do-it-yourself setups: a Kubernetes namespace per PR, Argo CD ApplicationSets, GitLab review apps, and a Neon database branch per PR.
 
 <!-- BEGIN GENERATED: last-updated -->
-**Last verified:** 2026-10-26. 31 platforms and tools and 8 database tools, generated from [`data/platforms.json`](data/platforms.json) and [`data/databases.json`](data/databases.json). Every fact links to the vendor's own documentation; anything a vendor doesn't document is marked *not published*, never guessed.
+**Last verified:** 2026-12-10. 31 platforms and tools and 9 database tools, generated from [`data/platforms.json`](data/platforms.json) and [`data/databases.json`](data/databases.json). Every fact links to the vendor's own documentation; anything a vendor doesn't document is marked *not published*, never guessed.
 <!-- END GENERATED: last-updated -->
 
 > **Disclosure:** this list is maintained by [Northflank](https://northflank.com), which offers preview environments. Contributions from all vendors and community members are welcome, and every listing follows the same published [inclusion criteria and methodology](methodology.md). Corrections with an official source are always accepted, see [CONTRIBUTING](CONTRIBUTING.md).
@@ -160,6 +160,7 @@ Tools that give each preview its own database, by copy-on-write branching, thin 
 | Tool | Engine | How a preview DB is made | Per-PR automation | Runs on |
 | --- | --- | --- | --- | --- |
 | [DBLab Engine (Postgres.ai)](guides/database-preview-environments.md#dblab-engine) | Postgres | Thin clone (copy-on-write via ZFS/LVM2) | CI via DB Migration Checker GitHub Action (push-triggered) | Self-hosted (on-prem or cloud) |
+| [Layerbase](guides/database-preview-environments.md#layerbase) | 17 engines including MySQL, Redis, FerretDB and DocumentDB | Copy-on-write on branch-ready storage. Full file copies for SQLite and DuckDB. | Vercel per-branch mode | Managed |
 | [Neon](guides/database-preview-environments.md#neon) | Postgres | Copy-on-write branch (full data or schema-only) | GitHub Actions (create/delete/schema-diff); Vercel integrations | Managed (AWS regions) |
 | [PlanetScale](guides/database-preview-environments.md#planetscale) | MySQL (Vitess) and Postgres | Schema-only branch; data branch restored from backup | DIY: pscale CLI in GitHub Actions (setup-pscale-action) | Managed; PlanetScale Managed in your AWS/GCP/Azure |
 | [Prisma Postgres](guides/database-preview-environments.md#prisma-postgres) | Postgres 17 | New empty database per PR, migrated and seeded | GitHub Actions guide; Prisma Compute branch previews | Managed |
