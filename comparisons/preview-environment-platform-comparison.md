@@ -5,7 +5,7 @@ A side-by-side comparison of preview environment platforms and tools: what each 
 > **Disclosure:** this repository is maintained by [Northflank](https://northflank.com), one of the platforms compared. Every entry, including Northflank's, follows the same [methodology](../methodology.md). Every value links to the vendor's own documentation, with a verbatim quote, and corrections are welcome via [pull request](../CONTRIBUTING.md).
 
 <!-- BEGIN GENERATED: last-updated -->
-**Last verified:** 2026-10-26. 31 platforms and tools and 8 database tools, generated from [`data/platforms.json`](../data/platforms.json) and [`data/databases.json`](../data/databases.json). Every fact links to the vendor's own documentation; anything a vendor doesn't document is marked *not published*, never guessed.
+**Last verified:** 2026-12-10. 31 platforms and tools and 9 database tools, generated from [`data/platforms.json`](../data/platforms.json) and [`data/databases.json`](../data/databases.json). Every fact links to the vendor's own documentation; anything a vendor doesn't document is marked *not published*, never guessed.
 <!-- END GENERATED: last-updated -->
 
 **How to read this:** *not published* means the vendor doesn't document it. It doesn't mean "no". Values are summaries; the [details](#details) below give the quote and source for each one.

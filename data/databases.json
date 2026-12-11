@@ -467,6 +467,62 @@
         "Tonic Ephemeral (its on-demand ephemeral database product) is no longer in Tonic's docs and its product URL redirects to the homepage; see excluded.",
         "No free tier listed for Structural (https://www.tonic.ai/pricing)."
       ]
+    },
+    {
+      "id": "layerbase",
+      "name": "Layerbase",
+      "website": "https://layerbase.com",
+      "preview_docs": "https://layerbase.com/docs/integrations/vercel",
+      "feature_name": "Database branches for Vercel previews",
+      "github": null,
+      "last_verified": "2026-12-10",
+      "summary": "Layerbase can give each Git branch a writable database for its Vercel previews, including MySQL, Redis and MongoDB-compatible engines.",
+      "summary_short": "Writable database per Git branch for Vercel previews",
+      "facts": {
+        "engine": {
+          "value": "17 engines including MySQL, Redis, FerretDB and DocumentDB",
+          "source": "https://layerbase.com/docs/cloud/branching",
+          "quote": "Branching is available for these 17 engines: PostgreSQL, MySQL, MariaDB, Redis, Valkey, FerretDB, DocumentDB"
+        },
+        "method": {
+          "value": "Copy-on-write on branch-ready storage. Full file copies for SQLite and DuckDB.",
+          "source": "https://layerbase.com/docs/cloud/branching",
+          "quote": "A branch then shares data with its parent until the two diverge ... SQLite and DuckDB are the exception: their branches are always full copies of the database file."
+        },
+        "per_pr_automation": {
+          "value": "Vercel per-branch mode",
+          "source": "https://layerbase.com/docs/integrations/vercel",
+          "quote": "per-branch mode, where each git branch gets a database branch of its own"
+        },
+        "cleanup": {
+          "value": "Deleting a Vercel mapping keeps its staging database. Manual deletion is available.",
+          "source": "https://layerbase.com/docs/integrations/vercel",
+          "quote": "Your production variable and the Layerbase staging branch are left untouched"
+        },
+        "data": {
+          "value": "Writable parent data",
+          "source": "https://layerbase.com/docs/integrations/vercel",
+          "quote": "A Layerbase database branch is a full, writable copy of its parent."
+        },
+        "hosting": {
+          "value": "Managed",
+          "source": "https://layerbase.com/pricing",
+          "quote": "Layerbase hosts a complete database platform for you at a flat monthly fee"
+        },
+        "license": {
+          "value": "Proprietary",
+          "note": "Hosted service."
+        },
+        "pricing": {
+          "value": "Flat monthly plans",
+          "source": "https://layerbase.com/pricing",
+          "quote": "every plan is a flat monthly price"
+        }
+      },
+      "caveats": [
+        "The default Vercel mapping shares a staging branch. A database per Git branch requires per-branch mode.",
+        "CouchDB and TigerBeetle do not support Cloud branching."
+      ]
     }
   ],
   "excluded": [
