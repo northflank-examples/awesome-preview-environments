@@ -17,7 +17,7 @@ Render Preview Environments copy a Blueprint-defined environment for each pull r
 | **Access control** | not published |
 | **Pricing** | Billed as normal compute; full-stack previews need Pro plan+ ([source](https://render.com/docs/preview-environments)) |
 
-Last verified 2026-10-26.
+Last verified 2026-12-15.
 <!-- END GENERATED: product-facts:render -->
 
 ## Why teams look for alternatives

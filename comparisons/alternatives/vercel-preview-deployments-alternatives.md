@@ -13,11 +13,11 @@ Vercel's preview deployments are a great fit for frontends: every push to a bran
 | **Runs on** | Managed (Vercel cloud) ([source](https://vercel.com/docs/deployments/environments)) |
 | **Git providers** | GitHub, GitLab, Bitbucket, Origin, Azure Pipelines; CLI for others ([source](https://vercel.com/docs/git)) |
 | **Databases** | Per-preview Neon branch via Marketplace integration ([source](https://vercel.com/marketplace/neon)) |
-| **Automatic cleanup** | Retention policy: previews deleted after 180 days (Pro) / 30 days (Hobby) ([source](https://vercel.com/docs/deployment-retention)) |
+| **Automatic cleanup** | Retention policy: previews deleted after 30 days (Hobby and Pro) / 180 days (Enterprise) ([source](https://vercel.com/docs/deployment-retention)) |
 | **Access control** | Vercel Authentication (all plans); password (Pro add-on); SSO/IPs (Enterprise) ([source](https://vercel.com/docs/deployment-protection)) |
 | **Pricing** | Unlimited deployments on all plans; Hobby free, Pro $20/mo ([source](https://vercel.com/pricing)) |
 
-Last verified 2026-10-26.
+Last verified 2026-12-15.
 <!-- END GENERATED: product-facts:vercel -->
 
 ## Why teams look for alternatives
@@ -68,7 +68,7 @@ Yes, through the Neon integration on the Vercel Marketplace, which can create a 
 
 ### Are Vercel preview deployments deleted when a PR is merged?
 
-Not on merge or close. Vercel deletes preview deployments according to its retention policy (30 days on Hobby, 180 days on Pro by default). See the [sourced details](../preview-environment-platform-comparison.md#vercel).
+Not on merge or close. Vercel deletes preview deployments according to its retention policy (30 days on Hobby and Pro, 180 days on Enterprise by default). See the [sourced details](../preview-environment-platform-comparison.md#vercel).
 
 ### What is the best Vercel alternative for full-stack preview environments?
 
