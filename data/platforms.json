@@ -107,7 +107,7 @@
       "preview_docs": "https://vercel.com/docs/deployments/environments#preview-environment-pre-production",
       "feature_name": "Preview Deployments",
       "github": null,
-      "last_verified": "2026-10-26",
+      "last_verified": "2026-12-15",
       "summary": "Managed frontend cloud that builds an immutable preview deployment, with its own URL, for every push to a non-production branch, every pull request, or every CLI deploy without --prod.",
       "summary_short": "Preview deployment per push/PR for frontends and serverless functions",
       "facts": {
@@ -137,10 +137,10 @@
           "quote": "Connects your Vercel project to your Neon database to create a database branch for each preview deployment."
         },
         "cleanup": {
-          "value": "Retention policy: previews deleted after 180 days (Pro) / 30 days (Hobby)",
+          "value": "Retention policy: previews deleted after 30 days (Hobby and Pro) / 180 days (Enterprise)",
           "source": "https://vercel.com/docs/deployment-retention",
-          "quote": "| Hobby | 30 days | 30 days | 30 days | 30 days | ... | Pro and Enterprise | 30 days | 90 days | 180 days | 1 year |",
-          "note": "Columns are Canceled / Errored / Pre-Production / Production. Not deleted on PR close: the latest preview for a branch is kept while the branch is active (not deleted, PR not merged/closed). Retention is configurable per team/project."
+          "quote": "| Hobby and Pro | 30 days | 30 days | 30 days | 30 days | ... | Enterprise | 30 days | 90 days | 180 days | 1 year |",
+          "note": "Columns are Canceled / Errored / Pre-Production / Production. Not deleted on PR close: the latest preview for a branch is kept while the branch is active (not deleted, has an open pull request). Retention is configurable per team/project."
         },
         "access": {
           "value": "Vercel Authentication (all plans); password (Pro add-on); SSO/IPs (Enterprise)",
@@ -313,7 +313,7 @@
       "preview_docs": "https://developers.cloudflare.com/workers/previews/",
       "feature_name": "Pages preview deployments; Worker Previews",
       "github": null,
-      "last_verified": "2026-10-26",
+      "last_verified": "2026-12-15",
       "summary": "Cloudflare Pages creates a preview deployment per branch/PR on pages.dev; Workers (Cloudflare's recommended platform for new projects) has Previews, an isolated per-branch copy of a Worker created with `wrangler preview` or Workers Builds.",
       "summary_short": "Pages preview deployments and Worker Previews per branch/PR",
       "facts": {
@@ -330,7 +330,7 @@
         "git": {
           "value": "GitHub, GitLab (Pages and Workers Builds); others via CI + Wrangler",
           "source": "https://developers.cloudflare.com/pages/configuration/git-integration/",
-          "quote": "Cloudflare supports connecting Cloudflare Pages to your GitHub and GitLab repositories. Pages does not currently support connecting self-hosted instances of GitHub or GitLab.",
+          "quote": "Cloudflare supports connecting Cloudflare Pages to your GitHub and GitLab repositories. Pages does not support connecting self-hosted instances of GitHub or GitLab.",
           "note": "Workers Builds: 'Workers Builds provides direct integration with Artifacts repositories, GitHub and GitLab accounts.' (https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/)"
         },
         "trigger": {
@@ -385,10 +385,10 @@
           "note": "Example uses GitHub Actions running `npx wrangler preview delete`; Cloudflare also auto-deletes oldest Previews at limits, with no hook."
         },
         "multi_repo": {
-          "value": "Cross-Worker previews bind to production",
+          "value": "Cross-Worker previews bind to a deployed Worker (production or a staging Worker), not a matching Preview",
           "source": "https://developers.cloudflare.com/workers/previews/resources/",
-          "quote": "Today, if Worker A has a service binding to Worker B and you deploy a Preview of Worker A, the Preview of Worker A can only bind to the production Worker B. It does not automatically bind to a matching Preview of Worker B.",
-          "note": "Listed under Limitations ('Preview support for these areas may come later')."
+          "quote": "A service binding in a Preview always calls a deployed Worker. It cannot target another Worker's Preview, even if both Workers have a Preview for the same branch.",
+          "note": "Listed under Limitations ('Preview support for these areas may come later.'). Docs suggest pointing previews.services at a dedicated non-production Worker (e.g. api-staging), or calling the other Worker's Preview URL over HTTP via previews.vars."
         }
       },
       "capabilities": {
@@ -405,7 +405,7 @@
       },
       "caveats": [
         "Cloudflare now steers new projects to Workers: 'Workers supports most Pages use cases and offers a broader feature set ... Start new projects with Workers.' (https://developers.cloudflare.com/pages/). Pages is not announced as deprecated.",
-        "Worker Previews launched in Sept 2026 and require Wrangler 4.135.0+; service bindings, routes and cron triggers from a Preview still target production (https://developers.cloudflare.com/workers/previews/).",
+        "Worker Previews launched in Sept 2026 and require Wrangler 4.135.0+; service bindings call a deployed Worker (not another Worker's Preview), and routes and cron triggers target production (https://developers.cloudflare.com/workers/previews/).",
         "Cloudflare recommends against using Version URLs / aliased Version URLs for PR previews because they use production resources (https://developers.cloudflare.com/workers/previews/compare-workflows/).",
         "Pages PR previews are only created for PRs originating from the repository itself, not forks (https://developers.cloudflare.com/pages/configuration/preview-deployments/)."
       ]
@@ -414,11 +414,11 @@
       "id": "aws-amplify-hosting",
       "name": "AWS Amplify Hosting",
       "category": "frontend",
-      "website": "https://aws.amazon.com/amplify/hosting/",
-      "preview_docs": "https://docs.aws.amazon.com/amplify/latest/userguide/pr-previews.html",
+      "website": "https://aws.amazon.com/amplify/amplifyhosting/",
+      "preview_docs": "https://docs.aws.amazon.com/amplify/hosting/userguide/pr-previews.html",
       "feature_name": "Web previews for pull requests (fullstack previews)",
       "github": null,
-      "last_verified": "2026-10-26",
+      "last_verified": "2026-12-15",
       "summary": "AWS-managed hosting that deploys each pull request to a unique preview URL and can optionally create a temporary Amplify backend environment per PR, deleted when the PR closes.",
       "summary_short": "PR previews for frontends/SSR, optionally with a temporary backend per PR",
       "facts": {
@@ -429,33 +429,33 @@
         },
         "hosting": {
           "value": "Managed (AWS)",
-          "source": "https://docs.aws.amazon.com/amplify/latest/userguide/pr-previews.html",
+          "source": "https://docs.aws.amazon.com/amplify/hosting/userguide/pr-previews.html",
           "quote": "A web preview deploys every pull request made to your repository to a unique preview URL which is completely different from the URL your main site uses."
         },
         "git": {
           "value": "GitHub, Bitbucket, GitLab, AWS CodeCommit",
-          "source": "https://docs.aws.amazon.com/amplify/latest/userguide/getting-started-next.html",
+          "source": "https://docs.aws.amazon.com/amplify/hosting/userguide/getting-started-next.html",
           "quote": "Amplify supports GitHub, Bitbucket, GitLab, and AWS CodeCommit."
         },
         "trigger": {
           "value": "Pull request opened against an enabled branch",
-          "source": "https://docs.aws.amazon.com/amplify/latest/userguide/pr-previews.html",
+          "source": "https://docs.aws.amazon.com/amplify/hosting/userguide/pr-previews.html",
           "quote": "The next time you submit a pull request for the branch, Amplify builds and deploys your PR to a preview URL."
         },
         "databases": {
           "value": "Optional temporary backend env per PR (private repos only), or shared",
-          "source": "https://docs.aws.amazon.com/amplify/latest/userguide/pr-previews.html",
+          "source": "https://docs.aws.amazon.com/amplify/hosting/userguide/pr-previews.html",
           "quote": "For apps with backend environments provisioned using the Amplify CLI or Amplify Studio, every pull request (private Git repositories only) creates a temporary backend that is deleted when the PR is closed.",
           "note": "Alternative option: 'Point all Pull Requests for this branch to an existing environment.' No data seeding documented."
         },
         "cleanup": {
           "value": "Yes, preview and backend deleted on PR close",
-          "source": "https://docs.aws.amazon.com/amplify/latest/userguide/pr-previews.html",
+          "source": "https://docs.aws.amazon.com/amplify/hosting/userguide/pr-previews.html",
           "quote": "After the pull request is closed, the preview URL is deleted, and any temporary backend environment linked to the pull request is deleted."
         },
         "access": {
           "value": "Basic-auth username/password per branch or app-wide",
-          "source": "https://docs.aws.amazon.com/amplify/latest/userguide/access-control.html",
+          "source": "https://docs.aws.amazon.com/amplify/hosting/userguide/access-control.html",
           "quote": "When access control is set on a branch, users are prompted for a user name and password when they attempt to access the URL for the branch."
         },
         "license": {
@@ -466,15 +466,15 @@
         },
         "pricing": {
           "value": "Pay-as-you-go (build $0.01/min); 12-month free tier",
-          "source": "https://aws.amazon.com/amplify/pricing/",
+          "source": "https://aws.amazon.com/amplify/amplifyhosting/",
           "quote": "No cost up to 1,000 build minutes per month",
-          "note": "Free tier is 'Free for 12 months.' Standard build instance '$0.01 per minute'. Per-PR backends incur the underlying AWS resource costs."
+          "note": "Free tier is 'Free for 12 months.' Standard build instance '$0.01 per minute'. Per-PR backends incur the underlying AWS resource costs. aws.amazon.com/amplify/pricing/ now covers the new AWS Amplify plans (Basic $0 / Pro $20 / Pro Plus) and links here: 'For Amplify Hosting, see Amplify Hosting pricing.'"
         },
         "on_demand_triggers": {
           "value": "API (branch environments, not PR previews)",
-          "source": "https://docs.aws.amazon.com/amplify/latest/APIReference/API_CreateBranch.html",
-          "quote": "CreateBranch Creates a new branch for an Amplify app.",
-          "note": "StartJob: 'Starts a new job for a branch of an Amplify app.' (https://docs.aws.amazon.com/amplify/latest/APIReference/API_StartJob.html). PR web previews themselves are PR-only: 'A web preview deploys every pull request made to your repository to a unique preview URL' (https://docs.aws.amazon.com/amplify/latest/userguide/pr-previews.html). Incoming webhooks rebuild an existing branch. Debatable: could be scored 'no' for PR previews."
+          "source": "https://docs.aws.amazon.com/amplify/hosting/APIReference/API_CreateBranch.html",
+          "quote": "CreateBranch Creates a new branch for an Amplify Hosting app.",
+          "note": "StartJob: 'Starts a new job for a branch of an Amplify Hosting app.' (https://docs.aws.amazon.com/amplify/hosting/APIReference/API_StartJob.html). PR web previews themselves are PR-only: 'A web preview deploys every pull request made to your repository to a unique preview URL' (https://docs.aws.amazon.com/amplify/hosting/userguide/pr-previews.html). Incoming webhooks rebuild an existing branch. Debatable: could be scored 'no' for PR previews."
         },
         "data_copy": {
           "value": "New temporary backend or shared dev backend",
@@ -484,7 +484,7 @@
         },
         "teardown_hooks": {
           "value": "Auto-delete only; no custom hook documented",
-          "source": "https://docs.aws.amazon.com/amplify/latest/userguide/pr-previews.html",
+          "source": "https://docs.aws.amazon.com/amplify/hosting/userguide/pr-previews.html",
           "quote": "After the pull request is closed, the preview URL is deleted, and any temporary backend environment linked to the pull request is deleted.",
           "note": "Automatic teardown of Amplify-managed resources; no documentation of running custom cleanup steps."
         },
@@ -508,9 +508,9 @@
         "multi_repo": "partial"
       },
       "caveats": [
-        "Each PR counts toward the quota of 50 branches per app (https://docs.aws.amazon.com/amplify/latest/userguide/pr-previews.html).",
-        "Previews cannot be enabled for public repos on apps needing an IAM service role (backends, WEB_COMPUTE/SSR) to prevent untrusted code running with your role (https://docs.aws.amazon.com/amplify/latest/userguide/pr-previews.html).",
-        "GitHub previews require the Amplify GitHub App; OAuth-connected apps must migrate first (https://docs.aws.amazon.com/amplify/latest/userguide/pr-previews.html)."
+        "Each PR counts toward the quota of 50 branches per app (https://docs.aws.amazon.com/amplify/hosting/userguide/pr-previews.html).",
+        "Previews cannot be enabled for public repos on apps needing an IAM service role (backends, WEB_COMPUTE/SSR) to prevent untrusted code running with your role (https://docs.aws.amazon.com/amplify/hosting/userguide/pr-previews.html).",
+        "GitHub previews require the Amplify GitHub App; OAuth-connected apps must migrate first (https://docs.aws.amazon.com/amplify/hosting/userguide/pr-previews.html)."
       ]
     },
     {
@@ -730,7 +730,7 @@
       "preview_docs": "https://render.com/docs/preview-environments",
       "feature_name": "Preview Environments (multi-service) and Service Previews (single-service)",
       "github": null,
-      "last_verified": "2026-10-26",
+      "last_verified": "2026-12-15",
       "summary": "Managed PaaS that can create a copy of a Blueprint-defined environment (services, datastores, env groups) for each pull request, or a preview of a single web service/static site.",
       "summary_short": "Copy of a Blueprint environment per PR, with new Postgres/Key Value instances",
       "facts": {
@@ -786,13 +786,13 @@
         "on_demand_triggers": {
           "value": "PR label/title opt-in, REST API (image-backed service previews)",
           "source": "https://render.com/docs/service-previews",
-          "quote": "To create a preview for a specific PR, do any of the following: - Add the label `render-preview` to the PR (GitHub/GitLab only). ... For [image-backed services](/deploying-an-image), you can create a service preview using the [Render API](api).",
+          "quote": "To create a preview for a specific PR, do any of the following: Add the label render-preview to the PR (GitHub/GitLab only). ... For image-backed services , you can create a service preview using the Render API .",
           "note": "Full Blueprint preview environments support only the `[render preview]` PR-title opt-in (manual mode); the label and API create apply to single-service previews."
         },
         "data_copy": {
           "value": "Empty/seeded datastores only",
           "source": "https://render.com/docs/preview-environments",
-          "quote": "Copies of datastores and persistent disks do _not_ include data from their corresponding \"base\" resource (you can seed sample data as part of [preview environment initialization](#preview-environment-initialization))."
+          "quote": "Copies of datastores and persistent disks do not include data from their corresponding \"base\" resource (you can seed sample data as part of preview environment initialization )."
         },
         "teardown_hooks": {
           "value": "Not documented",
@@ -1106,7 +1106,7 @@
       "preview_docs": "https://github.com/digitalocean/app_action#launch-a-preview-app-per-pull-request",
       "feature_name": "Preview Apps via digitalocean/app_action",
       "github": "https://github.com/digitalocean/app_action",
-      "last_verified": "2026-10-26",
+      "last_verified": "2026-12-15",
       "summary": "DigitalOcean's official GitHub Action can deploy an App Platform app per pull request in 'PR preview' mode and delete it when the PR closes; there is no built-in dashboard preview toggle documented.",
       "summary_short": "Official GitHub Action that deploys an App Platform app per PR",
       "facts": {
@@ -1155,7 +1155,7 @@
         "pricing": {
           "value": "Billed as normal App Platform apps; from $5/month",
           "source": "https://www.digitalocean.com/products/app-platform",
-          "quote": "Start for as little as $ 5 /month"
+          "quote": "Start for as little as $5/month and scale seamlessly as demand grows."
         }
       },
       "caveats": [
@@ -1171,7 +1171,7 @@
       "preview_docs": "https://coolify.io/docs/applications/deployments/preview-deployments",
       "feature_name": "Preview Deployments",
       "github": "https://github.com/coollabsio/coolify",
-      "last_verified": "2026-10-26",
+      "last_verified": "2026-12-15",
       "summary": "Open-source, self-hostable PaaS that can deploy each pull/merge request of an application (including Docker Compose stacks) to its own domain on your servers.",
       "summary_short": "Self-hosted PaaS with per-PR preview deployments of apps and Compose stacks",
       "facts": {
@@ -1199,7 +1199,7 @@
         "databases": {
           "value": "None built in; use non-prod external DBs",
           "source": "https://coolify.io/docs/applications/deployments/preview-deployments",
-          "quote": "Use non-production credentials for preview databases, storage, and external services.",
+          "quote": "Give previews explicit, limited non-production values for databases, storage, and external services.",
           "note": "Preview removal deletes its own containers, Coolify-created networks and volumes."
         },
         "cleanup": {
@@ -1227,13 +1227,13 @@
         "on_demand_triggers": {
           "value": "Dashboard 'Deploy preview' / manual preview, REST API, CLI, repo webhook",
           "source": "https://coolify.io/docs/applications/deployments/preview-deployments",
-          "quote": "In the Pull requests dialog, select Deploy preview beside each request that needs a preview. ... For a Docker Image application, open Preview Deployments and use Manual preview. ... Creating or redeploying a preview requires deploy:",
-          "note": "CLI: `coolify app previews create <app_uuid> <pr_id>` (coolify.io/docs/cli/command-reference/commands/app/previews-create). The old source URL /docs/applications/ci-cd/github/preview-deploy now 404s."
+          "quote": "In the Pull requests dialog, select Deploy preview beside each request that needs a preview. ... For a Docker Image application, open Preview Deployments and use Manual preview. ... Use POST /applications/{uuid}/previews to open or redeploy a preview",
+          "note": "CLI: `coolify app previews create <app_uuid> <pr_id>` (coolify.io/docs/cli/command-reference/commands/app/previews-create). Opening a new preview through the API needs a token with `write`; `deploy` alone only redeploys an existing preview. The old source URL /docs/applications/ci-cd/github/preview-deploy now 404s."
         },
         "data_copy": {
           "value": "Not documented",
           "source": "https://coolify.io/docs/applications/deployments/preview-deployments",
-          "quote": "Use non-production credentials for preview databases, storage, and external services.",
+          "quote": "Give previews explicit, limited non-production values for databases, storage, and external services.",
           "note": "No preview-time DB clone/restore documented; databases are separate resources."
         },
         "teardown_hooks": {
@@ -1275,7 +1275,7 @@
       "preview_docs": "https://docs.dokploy.com/docs/core/applications/preview-deployments",
       "feature_name": "Preview Deployments",
       "github": "https://github.com/Dokploy/dokploy",
-      "last_verified": "2026-10-26",
+      "last_verified": "2026-12-15",
       "summary": "Self-hostable PaaS whose GitHub-integrated applications can automatically get a preview deployment per pull request on a generated domain.",
       "summary_short": "Self-hosted PaaS with per-PR preview deployments for GitHub apps",
       "facts": {
@@ -1286,9 +1286,10 @@
           "note": "Documented under Applications; Docker Compose previews not documented."
         },
         "hosting": {
-          "value": "Self-hosted, or Dokploy Cloud managing your servers",
-          "source": "https://dokploy.com/pricing",
-          "quote": "Self Hosted Install on-prem or in your own cloud"
+          "value": "Self-hosted; Dokploy Connect (hosted dashboard, your servers); or Dokploy Cloud (hosted dashboard, server included)",
+          "source": "https://docs.dokploy.com/docs/core/cloud",
+          "quote": "Use Dokploy without installing it: we host the dashboard, and your apps run on a server we create for you or on your own. Dokploy Cloud is the managed version of Dokploy. Instead of installing and maintaining Dokploy on your own server",
+          "note": "Pricing page tabs: 'Dokploy Cloud Fully managed, server included / Dokploy Connect Your server, our dashboard / Self-hosted Your infrastructure'."
         },
         "git": {
           "value": "GitHub only",
@@ -1322,10 +1323,10 @@
           "quote": "All content that resides under a \"/proprietary\" directory of this repository, if that directory exists, is licensed under the license defined in \"LICENSE_PROPRIETARY\". * Content outside of the above mentioned directories ... is available under the \"Apache License 2.0\""
         },
         "pricing": {
-          "value": "Self-hosted free; Cloud from $4.50/mo per server",
-          "source": "https://dokploy.com/pricing",
-          "quote": "Hobby Everything an individual developer needs $ 4.50 /mo per server",
-          "note": "Self-hosted free tier inferred from install docs, not quoted."
+          "value": "Self-hosted free; Dokploy Connect (your servers) from $4.50/mo per server; Dokploy Cloud (server included) from $19.99/mo",
+          "source": "https://docs.dokploy.com/docs/core/cloud",
+          "quote": "Price From $19.99/month, server included From $4.50/month per server, plus your provider's bill",
+          "note": "Self-hosted 'Free ... Forever. Apache 2.0 license.' appears on dokploy.com/pricing but only in client-side JS, so it is not quotable via the checker. Connect is 20% off billed yearly; no free trial per pricing FAQ."
         },
         "on_demand_triggers": {
           "value": "PR label opt-in",
@@ -1378,7 +1379,7 @@
       "preview_docs": "https://www.qovery.com/docs/configuration/environment",
       "feature_name": "Preview Environments",
       "github": "https://github.com/Qovery/engine",
-      "last_verified": "2026-10-26",
+      "last_verified": "2026-12-15",
       "summary": "Platform that operates Kubernetes clusters in your own cloud account; preview environments are clones of a 'blueprint' environment created per pull request.",
       "summary_short": "Clones a blueprint environment per PR on Kubernetes in your cloud account",
       "facts": {
@@ -1390,7 +1391,7 @@
         "hosting": {
           "value": "BYOC (your AWS/GCP/Azure/Scaleway account); BYOK",
           "source": "https://www.qovery.com/pricing",
-          "quote": "No. Your apps run in your own AWS, GCP, Azure or Scaleway account, on infrastructure you own. Qovery is the execution layer on top, it operates what you already run and does not host it."
+          "quote": "No. Your apps run in your own AWS, GCP, Azure or Scaleway account, on infrastructure you own. Qovery is the execution layer on top: it operates what you run but does not host it."
         },
         "git": {
           "value": "GitHub, GitLab, Bitbucket",
@@ -1424,9 +1425,10 @@
           "note": "Only the Qovery engine repo is open source; the hosted control plane/console is commercial."
         },
         "pricing": {
-          "value": "From $299/mo (billed yearly); 14-day free trial",
+          "value": "Free plan (1 own cluster, 3 users, previews included); paid from $299/mo (billed yearly); 14-day trial",
           "source": "https://www.qovery.com/pricing",
-          "quote": "Starter For startups shipping their first production app on their own cloud $299 per month Start 14-days free trial Billed yearly"
+          "quote": "Free For developers and their agents, on the cluster they already run $0 forever ... 1 Kubernetes cluster of your own, 1.31 or later (EKS, GKE, AKS, k3s, on-premise) 1,000 min of deployment per month Preview environments and environment cloning ... Starter For startups shipping their first production app on their own cloud $299 per month Start 14-day free trial Billed yearly",
+          "note": "Page shows yearly billing (\"Save 20% yearly\"); Growth is $899/month."
         },
         "isolation": {
           "value": "Namespace per environment",
@@ -1470,6 +1472,7 @@
         "multi_repo": null
       },
       "caveats": [
+        "Free plan ($0) covers 1 cluster of your own, 3 users and 1,000 deployment minutes/month, including preview environments (https://www.qovery.com/pricing).",
         "Cloud compute for previews is billed by your own cloud provider, on top of the Qovery subscription (https://www.qovery.com/pricing).",
         "Qovery recommends running previews on a separate cluster from production (https://www.qovery.com/docs/getting-started/guides/use-cases/preview-environments)."
       ]
@@ -1587,7 +1590,7 @@
       "preview_docs": "https://docs.stackgen.com/shipyard/getting-started/what-is-shipyard",
       "feature_name": "Ephemeral environments",
       "github": null,
-      "last_verified": "2026-10-26",
+      "last_verified": "2026-12-15",
       "summary": "Managed ephemeral-environment platform that builds a full-stack copy of an app from its Docker Compose file for every pull request; acquired by StackGen in 2026.",
       "summary_short": "Full-stack environment per PR from your Docker Compose file",
       "facts": {
@@ -1646,9 +1649,9 @@
         },
         "on_demand_triggers": {
           "value": "PR label opt-in, API, CLI (detached envs)",
-          "source": "https://docs.stackgen.com/shipyard/environments/build-behavior",
+          "source": "https://docs.stackgen.com/shipyard/environments/configuration/build-behavior",
           "quote": "If this is enabled, pull request environments will only be created for pull requests with the labels specified.",
-          "note": "API: POST .../detached-app-build 'Create a brand-new, independent (\"detached\") environment by cloning an existing application build' (docs.stackgen.com/shipyard/environments/api); CLI: `shipyard detached deploy`. Detached environments must be enabled per org. Quote verified against the raw page on 2026-10-26; docs.stackgen.com now blocks automated fetches."
+          "note": "API: POST .../detached-app-build 'Create a brand-new, independent (\"detached\") environment by cloning an existing application build' (docs.stackgen.com/shipyard/environments/api); CLI: `shipyard detached deploy` (docs.stackgen.com/shipyard/environments/cli). Detached environments must be enabled per org."
         },
         "data_copy": {
           "value": "Volume snapshots inherited from base env",
@@ -1796,45 +1799,47 @@
       "preview_docs": "https://www.okteto.com/docs/previews/",
       "feature_name": "Preview Environments",
       "github": "https://github.com/okteto/okteto",
-      "last_verified": "2026-10-26",
+      "last_verified": "2026-12-15",
       "summary": "Kubernetes development-environment platform (self-hosted or BYOC) whose CI integrations deploy an Okteto manifest into a namespace per pull request.",
       "summary_short": "Preview namespace per PR from an Okteto manifest, run from CI",
       "facts": {
         "scope": {
           "value": "Full-stack apps defined in Okteto manifest (Compose/Helm/K8s)",
           "source": "https://www.okteto.com/docs/previews/",
-          "quote": "Okteto deploys your application using your Okteto manifest , creating an isolated environment in response to the CI/CD trigger"
+          "quote": "Okteto deploys your application with the deploy section of your Okteto Manifest, the same one that okteto deploy runs for any application environment."
         },
         "hosting": {
           "value": "Self-hosted (Helm) or BYOC (AWS, GCP)",
-          "source": "https://www.okteto.com/pricing/",
-          "quote": "Deployment model Starter Self-Hosted Scale Self-Hosted Enterprise Self-Hosted or BYOC"
+          "source": "https://www.okteto.com/docs/byoc/",
+          "quote": "Okteto Bring Your Own Cloud (BYOC) runs Okteto on your own cloud infrastructure, fully managed by Okteto. ... We support BYOC on: Amazon Web Services (AWS) Google Cloud Platform (GCP)",
+          "note": "Pricing page now lists the deployment model as Self-Hosted on all plans (Enterprise 'Self-Hosted, including air-gapped') and no longer names BYOC: 'Okteto runs Self-Hosted on any Kubernetes cluster you own, from EKS, GKE and AKS to Nutanix NKP and bare metal.' (https://www.okteto.com/pricing/). Self-hosted installs use the Okteto Helm chart (https://www.okteto.com/docs/self-hosted/)."
         },
         "git": {
-          "value": "GitHub, GitLab (Bitbucket, Azure DevOps 'coming soon')",
-          "source": "https://www.okteto.com/docs/previews/",
-          "quote": "When you create or update a PR in GitHub or GitLab, your CI/CD workflow triggers an Okteto Preview Environment automatically"
+          "value": "GitHub, GitLab (dedicated guides); any host via CI + Okteto CLI (e.g. Bitbucket Pipelines, Azure Pipelines)",
+          "source": "https://www.okteto.com/docs/previews/using-other-ci-tools/",
+          "quote": "The commands are the same in Jenkins, CircleCI, Bitbucket Pipelines, Azure Pipelines, or any other tool ... If you use GitHub or GitLab, follow the guide for GitHub Actions or for GitLab CI/CD instead."
         },
         "trigger": {
-          "value": "PR via CI (GitHub Actions, GitLab CI/CD)",
+          "value": "PR via CI (GitHub Actions, GitLab CI/CD, or any CI tool with the Okteto CLI)",
           "source": "https://www.okteto.com/docs/previews/",
-          "quote": "When you create or update a PR in GitHub or GitLab, your CI/CD workflow triggers an Okteto Preview Environment automatically"
+          "quote": "Set up Preview Environments with your CI system: GitHub Actions: deploy a Preview Environment and run your tests on every pull request. GitLab CI/CD: deploy a Preview Environment and run your tests on every merge request. Other CI tools: do the same from any CI tool, with three Okteto CLI commands."
         },
         "databases": {
           "value": "Deployed per preview; volume snapshots to clone data",
-          "source": "https://www.okteto.com/docs/core/use-volume-snapshots",
-          "quote": "Okteto Volume Snapshots allow you to initialize Persistent Volume Claims (PVCs) with data from a previously created snapshot."
+          "source": "https://www.okteto.com/docs/application-environments/use-volume-snapshots",
+          "quote": "Volume Snapshots initialize the persistent volumes of an application environment with the data of a snapshot. Every new environment, whether a developer, a pull request, or a coding agent deploys it, starts with the same realistic data"
         },
         "cleanup": {
           "value": "CI destroys on PR close; GC sleeps 1h, deletes after 7 days",
           "source": "https://www.okteto.com/docs/admin/cleanup",
           "quote": "Preview Environments Sleep period: 1h Delete period: 7 days",
-          "note": "PR-close teardown is done by your CI workflow: 'When you close or merge the PR, your CI/CD workflow destroys the Preview Environment' (https://www.okteto.com/docs/previews/)."
+          "note": "PR-close teardown is done by your CI workflow: 'your pipeline destroys the Preview Environment when the pull request closes in GitHub, or when the merge request's branch is deleted in GitLab.' (https://www.okteto.com/docs/previews/)."
         },
         "access": {
-          "value": "Public or private endpoints (Okteto login)",
-          "source": "https://www.okteto.com/docs/core/endpoints/private-endpoints/",
-          "quote": "Private endpoints can only be accessed by Okteto users who have access to your Okteto namespace, and they'll need to provide their credentials before being granted access."
+          "value": "Public or private endpoints (Okteto login; private endpoints deprecated in Self-Hosted)",
+          "source": "https://www.okteto.com/docs/application-environments/endpoints/private-endpoints/",
+          "quote": "Private Endpoints restrict access to the endpoints of your application to the Okteto users who have access to your Namespace. Before they reach the application, users sign in with their Okteto account. ... Private Endpoints are deprecated in Self-Hosted instances, and they don't work with Gateway API there",
+          "note": "Private Endpoints still work in BYOC: 'Private Endpoints aren't deprecated in Bring Your Own Cloud (BYOC), where they work with Ingress objects and HTTPRoutes.' On Self-Hosted with Gateway API, endpoints marked private are exposed like any other endpoint."
         },
         "license": {
           "value": "Proprietary platform; CLI is Apache-2.0",
@@ -1843,14 +1848,14 @@
           "note": "Only the okteto CLI repo is open source; the platform is commercial."
         },
         "pricing": {
-          "value": "Free up to 5 users; Scale/Enterprise per user",
+          "value": "Free up to 5 users and 500 environments/month; Scale/Enterprise per seat",
           "source": "https://www.okteto.com/pricing/",
-          "quote": "Perfect for exploring Okteto with a small team. Free for up to 5 users, no credit card needed."
+          "quote": "Okteto's free tier, for small teams: up to 5 users and 500 environments per month, with a one-year license and no credit card needed. ... Okteto is priced per seat, not per environment."
         },
         "isolation": {
           "value": "Namespace per preview",
-          "source": "https://www.okteto.com/docs/tutorials/preview-environments/",
-          "quote": "A Preview Environment's Namespace is the same as its name, so if you change one, change the other."
+          "source": "https://www.okteto.com/docs/previews/",
+          "quote": "For every pull request in GitHub or merge request in GitLab, your CI pipeline deploys the application with the change in its own Namespace"
         },
         "on_demand_triggers": {
           "value": "CLI (okteto preview deploy, any branch)",
@@ -1860,9 +1865,9 @@
         },
         "data_copy": {
           "value": "Volume snapshots to initialize PVCs",
-          "source": "https://www.okteto.com/docs/core/use-volume-snapshots",
-          "quote": "Okteto Volume Snapshots allow you to initialize Persistent Volume Claims (PVCs) with data from a previously created snapshot. ... Restoring a database (PostgreSQL, MySQL, etc.) with real data for development and testing",
-          "note": "Docs describe it for Development Environments; previews deploy the same Okteto Manifest. Self-hosted needs a CSI driver with snapshot support; enabled by default on BYOC. Volume snapshot docs describe Development Environments; use for previews is inferred from the shared Okteto Manifest."
+          "source": "https://www.okteto.com/docs/application-environments/use-volume-snapshots",
+          "quote": "Volume Snapshots initialize the persistent volumes of an application environment with the data of a snapshot. Every new environment, whether a developer, a pull request, or a coding agent deploys it, starts with the same realistic data ... A PostgreSQL or MySQL database with a copy of your staging data.",
+          "note": "Self-hosted needs a CSI driver with snapshot support and a VolumeSnapshotClass; enabled by default on BYOC (source volume must use the csi-okteto StorageClass)."
         },
         "teardown_hooks": {
           "value": "Manifest destroy section runs on preview destroy",
@@ -1873,7 +1878,7 @@
         "multi_repo": {
           "value": "Manifest dependencies (other repos)",
           "source": "https://www.okteto.com/docs/reference/okteto-manifest/",
-          "quote": "A list of repositories you want to deploy as part of your development environment.",
+          "quote": "A list of repositories you want to deploy as part of your application environment.",
           "note": "The CLI's okteto preview deploy has a --dependencies flag to 'Force deployment of repositories in the dependencies section' (https://www.okteto.com/docs/reference/okteto-cli/)."
         }
       },
@@ -1890,7 +1895,7 @@
         "multi_repo": "yes"
       },
       "caveats": [
-        "Pricing is per user, not per environment: 'You pay per user, never per environment or agent.' (https://www.okteto.com/pricing/)",
+        "Pricing is per seat, not per environment: 'you pay per seat, never per environment or agent.' The free Starter plan is limited to 500 environments per month (https://www.okteto.com/pricing/).",
         "Previews can be marked Persistent to exempt them from sleep and garbage collection (https://www.okteto.com/docs/admin/previews/)."
       ]
     },
@@ -1902,19 +1907,19 @@
       "preview_docs": "https://www.signadot.com/docs/guides/set-up-pr-sandboxes",
       "feature_name": "Sandboxes (Pull Request Previews)",
       "github": "https://github.com/signadot/cli",
-      "last_verified": "2026-10-26",
+      "last_verified": "2026-12-15",
       "summary": "Kubernetes operator plus SaaS control plane that creates lightweight 'sandboxes' deploying only changed services and routing requests by header on a shared baseline cluster.",
       "summary_short": "Deploys only changed services and routes requests on a shared baseline cluster",
       "facts": {
         "scope": {
           "value": "Changed services only; rest served by shared baseline",
           "source": "https://www.signadot.com/docs/overview",
-          "quote": "Unchanged services are served from the shared cluster, so a sandbox is a lightweight delta, not a full environment clone."
+          "quote": "A sandbox runs only the services a change touches and shares a stable baseline environment , such as staging, for everything else."
         },
         "hosting": {
           "value": "Your Kubernetes cluster + managed control plane",
           "source": "https://www.signadot.com/docs/overview",
-          "quote": "Signadot installs into your Kubernetes cluster and connects to a remote control plane."
+          "quote": "Signadot installs into your Kubernetes cluster as an operator and connects to the Signadot control plane. Your workloads, data and test runs stay in your infrastructure."
         },
         "git": {
           "value": "Via CI: GitHub Actions, GitLab, Bitbucket, Jenkins",
@@ -1928,9 +1933,9 @@
           "quote": "Integrate the template into your CI/CD pipeline to automatically create sandboxes for each pull request."
         },
         "databases": {
-          "value": "Temporary schemas/DBs via resource plugins",
-          "source": "https://www.signadot.com/docs/overview",
-          "quote": "These plugins create temporary schemas or databases for sandboxes with minimal overhead, enabling proper isolation of data changes while maintaining efficiency in shared resources."
+          "value": "Shares baseline DB by default; temporary DB/branch via resource plugins",
+          "source": "https://www.signadot.com/docs/concepts/introduction",
+          "quote": "A sandbox shares the baseline's databases unless you give it its own. When a change needs separate data or a schema change, a resource plugin creates a temporary database, a database branch or a cloud resource for the sandbox and removes it when the sandbox is deleted."
         },
         "cleanup": {
           "value": "CLI teardown on PR close, TTL, or GitHub App label",
@@ -1951,17 +1956,17 @@
         "pricing": {
           "value": "Free tier (50 sandboxes/mo); Business $250/mo",
           "source": "https://www.signadot.com/pricing/",
-          "quote": "Sandboxes are billed per creation. Updates to existing Sandboxes don't count toward billing."
+          "quote": "Starter Free For individual developers. 50 Sandboxes/month ... Business $250 /month 10% discount for yearly subscription Self-serve and pay as you go, starting with a 30-day free trial. 100 Sandboxes/month"
         },
         "isolation": {
           "value": "Request-based routing on shared baseline cluster",
-          "source": "https://www.signadot.com/docs/overview",
-          "quote": "Both approaches use standard header propagation protocols like OpenTelemetry or B3 to split traffic between sandbox and baseline environments."
+          "source": "https://www.signadot.com/docs/concepts/introduction",
+          "quote": "Each service passes the routing key from incoming to outgoing requests. By default, Signadot reads the sd-routing-key entry in the baggage and tracestate headers, which OpenTelemetry instrumentation propagates automatically, and it can read other headers you configure."
         },
         "on_demand_triggers": {
           "value": "CLI, REST API, MCP server",
           "source": "https://www.signadot.com/docs/overview",
-          "quote": "Agents interact with Signadot through an MCP server, so any agent running in Cursor, Claude Code, VS Code, or any MCP-compatible environment can spin up sandboxes, run tests, and validate changes as part of its own workflow, without human intervention. ... the CLI for developers and the MCP server for agents",
+          "quote": "Coding agents use the MCP server and agent skills , so Claude Code, Cursor, Codex, VS Code or any MCP-compatible agent can create sandboxes, run tests and verify its changes as part of its own workflow, without human intervention. Developers use the CLI and the dashboard.",
           "note": "REST API reference: https://www.signadot.com/docs/api. PR sandboxes themselves are created by your CI (GitHub Action / CLI). The multi-PR tutorial adds PRs to a shared preview via a /epic PR comment, but that is a user-written workflow."
         },
         "data_copy": {
@@ -1995,7 +2000,7 @@
         "multi_repo": "yes"
       },
       "caveats": [
-        "Request isolation requires header propagation (OpenTelemetry/B3) through your services; routing via built-in devmesh or Istio/Linkerd (https://www.signadot.com/docs/overview).",
+        "Request isolation requires each service to propagate the routing key (by default via OpenTelemetry baggage/tracestate headers); routing via built-in DevMesh or Istio/Linkerd (https://www.signadot.com/docs/concepts/introduction).",
         "Free Starter plan: 50 sandboxes/month, 1 Kubernetes cluster (https://www.signadot.com/pricing/)."
       ]
     },
@@ -2076,32 +2081,32 @@
       "name": "vCluster Platform (Loft)",
       "category": "kubernetes",
       "website": "https://www.vcluster.com",
-      "preview_docs": "https://www.vcluster.com/docs/vcluster/third-party-integrations/github-actions/preview-environments",
+      "preview_docs": "https://www.vcluster.com/docs/vcluster/integrations/gitops-cicd/github-actions/preview-environments",
       "feature_name": "Preview environments (tenant cluster per PR)",
       "github": "https://github.com/loft-sh/vcluster",
-      "last_verified": "2026-10-26",
+      "last_verified": "2026-12-15",
       "summary": "Virtual-cluster platform; its documented preview workflow uses GitHub Actions to create a virtual (tenant) Kubernetes cluster per pull request on a shared host cluster, with sleep mode for idle environments.",
       "summary_short": "Virtual Kubernetes cluster per PR, with sleep mode for idle previews",
       "facts": {
         "scope": {
           "value": "Any Kubernetes workloads inside a virtual cluster",
-          "source": "https://www.vcluster.com/docs/vcluster/third-party-integrations/github-actions/preview-environments",
-          "quote": "The example creates a new tenant cluster for each pull request and installs Argo CD into it as a stand-in workload."
+          "source": "https://www.vcluster.com/docs/vcluster/integrations/gitops-cicd/github-actions/preview-environments",
+          "quote": "The example creates a new cluster for each pull request and installs Argo CD into it as a stand-in workload."
         },
         "hosting": {
           "value": "Your clusters; platform self-hosted or vCluster Cloud",
           "source": "https://www.vcluster.com/pricing",
-          "quote": "With vCluster Cloud, vCluster hosts the platform for you, while your host and virtual clusters still run in your infrastructure."
+          "quote": "With vCluster Cloud, vCluster hosts the platform for you, while your control plane clusters and tenant clusters still run in your infrastructure."
         },
         "git": {
           "value": "GitHub (documented via GitHub Actions); CI-driven",
-          "source": "https://www.vcluster.com/docs/vcluster/third-party-integrations/github-actions/preview-environments",
+          "source": "https://www.vcluster.com/docs/vcluster/integrations/gitops-cicd/github-actions/preview-environments",
           "quote": "This guide shows how to use vCluster and GitHub Actions to deploy preview environments on every pull request."
         },
         "trigger": {
           "value": "CI workflow on pull request (vcluster CLI)",
-          "source": "https://www.vcluster.com/docs/vcluster/third-party-integrations/github-actions/preview-environments",
-          "quote": "On every pull request, this workflow creates a tenant cluster, installs Argo CD, and exposes it through an ingress."
+          "source": "https://www.vcluster.com/docs/vcluster/integrations/gitops-cicd/github-actions/preview-environments",
+          "quote": "On every pull request, this workflow creates a cluster with vcluster create, installs Argo CD, and exposes it through an ingress."
         },
         "databases": {
           "value": null,
@@ -2111,13 +2116,13 @@
         },
         "cleanup": {
           "value": "CI deletes on PR close/merge; auto-sleep and auto-delete",
-          "source": "https://www.vcluster.com/docs/vcluster/third-party-integrations/github-actions/preview-environments",
-          "quote": "Create a separate workflow that deletes the tenant cluster as soon as the pull request is closed or merged",
-          "note": "Platform also supports inactivity auto-delete: 'Auto-delete permanently deletes a tenant cluster after an inactivity period.' (https://www.vcluster.com/docs/platform/use-platform/virtual-clusters/key-features/sleep-mode)"
+          "source": "https://www.vcluster.com/docs/vcluster/integrations/gitops-cicd/github-actions/preview-environments",
+          "quote": "Create a separate workflow that deletes the cluster with vcluster delete as soon as the pull request is closed or merged",
+          "note": "Platform also supports inactivity auto-delete: 'Auto-delete permanently deletes a cluster after an inactivity period.' (https://www.vcluster.com/docs/platform/use-platform/clusters/key-features/sleep-mode)"
         },
         "access": {
           "value": "Optional ingress auth limited to platform users",
-          "source": "https://www.vcluster.com/docs/vcluster/third-party-integrations/github-actions/preview-environments",
+          "source": "https://www.vcluster.com/docs/vcluster/integrations/gitops-cicd/github-actions/preview-environments",
           "quote": "enable ingress authentication in the template's advanced options, to allow only users with access to your platform instance to reach the preview environments."
         },
         "license": {
@@ -2129,29 +2134,29 @@
         "pricing": {
           "value": "OSS and Free tier; Enterprise custom (Auto Sleep)",
           "source": "https://www.vcluster.com/pricing",
-          "quote": "Enterprise Custom Deploy mission-critrical virtual clusters at enterprise scale with maximum confidence."
+          "quote": "Enterprise Custom Deploy mission-critical tenant clusters at enterprise scale with maximum confidence. ... Enterprise Security, Compliance & Cost Controls (SSO, Quotas, Auto Sleep)"
         },
         "isolation": {
           "value": "Virtual cluster (vCluster) per PR",
-          "source": "https://www.vcluster.com/docs/vcluster/third-party-integrations/github-actions/preview-environments",
+          "source": "https://www.vcluster.com/docs/vcluster/integrations/gitops-cicd/github-actions/preview-environments",
           "quote": "This gives you preview environments that are fast to create, isolated like separate Kubernetes clusters, and free of cost while unused."
         },
         "on_demand_triggers": {
           "value": "CLI, UI (from template), Platform API",
-          "source": "https://vcluster.com/docs/platform/use-platform/virtual-clusters/create/create-with-template",
-          "quote": "Tenant clusters referring to templates can be created in the UI or using the vCluster CLI.",
-          "note": "Also a VirtualClusterInstance resource in the Platform API (https://vcluster.com/docs/platform/api/resources/virtualclusterinstance). The PR trigger itself is your CI (GitHub Actions guide)."
+          "source": "https://www.vcluster.com/docs/platform/use-platform/clusters/create/create-with-template",
+          "quote": "Clusters referring to templates can be created in the UI or using the vCluster CLI.",
+          "note": "Also a VirtualClusterInstance resource in the Platform API (https://www.vcluster.com/docs/platform/api/resources/virtualclusterinstance). The PR trigger itself is your CI (GitHub Actions guide)."
         },
         "data_copy": {
           "value": "Snapshot clone of tenant cluster; volumes need Velero",
-          "source": "https://vcluster.com/docs/vcluster/manage/backup-restore/restore",
-          "quote": "You can use snapshots to clone an existing tenant cluster and create a new tenant cluster from that snapshot. When creating a new tenant cluster from a snapshot, it also restores all workloads in the tenant cluster.",
-          "note": "Snapshots exclude volume data: 'The vCluster snapshot feature does not back up persistent volumes. To back up persistent volumes, use the Velero backup method.' (https://vcluster.com/docs/vcluster/manage/backup-restore/backup). Database data in PVCs therefore needs third-party Velero."
+          "source": "https://www.vcluster.com/docs/vcluster/operate/backup-restore/restore",
+          "quote": "You can use snapshots to clone an existing cluster and create a new cluster from that snapshot. When creating a new cluster from a snapshot, it also restores all workloads in the cluster.",
+          "note": "Snapshots exclude volume data: 'The vCluster snapshot feature does not back up persistent volumes. To back up persistent volumes, use the Velero backup method.' (https://www.vcluster.com/docs/vcluster/operate/backup-restore/backup). Database data in PVCs therefore needs third-party Velero."
         },
         "teardown_hooks": {
           "value": "Your CI deletes the tenant cluster on PR close",
-          "source": "https://www.vcluster.com/docs/vcluster/third-party-integrations/github-actions/preview-environments",
-          "quote": "Create a separate workflow that deletes the tenant cluster as soon as the pull request is closed or merged",
+          "source": "https://www.vcluster.com/docs/vcluster/integrations/gitops-cicd/github-actions/preview-environments",
+          "quote": "Create a separate workflow that deletes the cluster with vcluster delete as soon as the pull request is closed or merged",
           "note": "No built-in pre-delete hook or teardown job found; custom cleanup would go in that CI workflow."
         },
         "multi_repo": {
@@ -2174,7 +2179,7 @@
         "multi_repo": null
       },
       "caveats": [
-        "Free plan covers 'Unlimited virtual clusters for up to 64 CPUs or 32 GPUs'; Auto Sleep is listed under Enterprise (https://www.vcluster.com/pricing).",
+        "Free plan covers 'Unlimited tenant clusters on up to 64 CPUs or 32 GPUs, including 1 HA vCluster control plane'; Auto Sleep is listed under Enterprise (https://www.vcluster.com/pricing).",
         "Previews are a documented recipe (GitHub Actions + CLI), not a turnkey PR integration."
       ]
     },
@@ -2395,17 +2400,17 @@
       "name": "vCluster",
       "category": "open-source-tool",
       "website": "https://www.vcluster.com",
-      "preview_docs": "https://www.vcluster.com/docs/vcluster/third-party-integrations/github-actions/preview-environments",
+      "preview_docs": "https://www.vcluster.com/docs/vcluster/integrations/gitops-cicd/github-actions/preview-environments",
       "feature_name": "Preview environments with GitHub Actions",
       "github": "https://github.com/loft-sh/vcluster",
-      "last_verified": "2026-10-26",
+      "last_verified": "2026-12-15",
       "summary": "Virtual Kubernetes clusters (tenant clusters) running on a host cluster. The docs show GitHub Actions workflows that create one virtual cluster per PR and delete it on close.",
       "summary_short": "Open-source virtual Kubernetes clusters, usable as one cluster per PR",
       "facts": {
         "scope": {
           "value": "Isolated virtual Kubernetes cluster per PR",
-          "source": "https://www.vcluster.com/docs/vcluster/third-party-integrations/github-actions/preview-environments",
-          "quote": "On every pull request, this workflow creates a tenant cluster, installs Argo CD, and exposes it through an ingress."
+          "source": "https://www.vcluster.com/docs/vcluster/integrations/gitops-cicd/github-actions/preview-environments",
+          "quote": "On every pull request, this workflow creates a cluster with vcluster create, installs Argo CD, and exposes it through an ingress."
         },
         "hosting": {
           "value": "Self-hosted on your Kubernetes cluster",
@@ -2414,13 +2419,13 @@
         },
         "git": {
           "value": "GitHub Actions guide documented",
-          "source": "https://www.vcluster.com/docs/vcluster/third-party-integrations/github-actions/preview-environments",
+          "source": "https://www.vcluster.com/docs/vcluster/integrations/gitops-cicd/github-actions/preview-environments",
           "quote": "This guide shows how to use vCluster and GitHub Actions to deploy preview environments on every pull request."
         },
         "trigger": {
           "value": "GitHub Actions on pull request",
-          "source": "https://www.vcluster.com/docs/vcluster/third-party-integrations/github-actions/preview-environments",
-          "quote": "On every pull request, this workflow creates a tenant cluster, installs Argo CD, and exposes it through an ingress."
+          "source": "https://www.vcluster.com/docs/vcluster/integrations/gitops-cicd/github-actions/preview-environments",
+          "quote": "On every pull request, this workflow creates a cluster with vcluster create, installs Argo CD, and exposes it through an ingress."
         },
         "databases": {
           "value": null,
@@ -2430,8 +2435,8 @@
         },
         "cleanup": {
           "value": "Yes, via a destroy workflow on PR close/merge",
-          "source": "https://www.vcluster.com/docs/vcluster/third-party-integrations/github-actions/preview-environments",
-          "quote": "Create a separate workflow that deletes the tenant cluster as soon as the pull request is closed or merged"
+          "source": "https://www.vcluster.com/docs/vcluster/integrations/gitops-cicd/github-actions/preview-environments",
+          "quote": "Create a separate workflow that deletes the cluster with vcluster delete as soon as the pull request is closed or merged"
         },
         "access": {
           "value": null,
@@ -2451,7 +2456,7 @@
         }
       },
       "caveats": [
-        "The official preview-environments guide logs into vCluster Platform (PLATFORM_URL/ACCESS_KEY) and relies on Platform sleep mode: \"It uses the sleep mode feature of vCluster Platform so that idle environments consume no resources.\" (https://www.vcluster.com/docs/vcluster/third-party-integrations/github-actions/preview-environments). Pure OSS use means scripting the `vcluster` CLI yourself.",
+        "The official preview-environments guide logs into vCluster Platform (PLATFORM_URL/ACCESS_KEY) and relies on Platform sleep mode: \"It uses the sleep mode feature of vCluster Platform so that idle environments consume no resources.\" (https://www.vcluster.com/docs/vcluster/integrations/gitops-cicd/github-actions/preview-environments). Pure OSS use means scripting the `vcluster` CLI yourself.",
         "It's a building block (cluster isolation), not a preview-environment product."
       ],
       "repo": {
@@ -2609,7 +2614,7 @@
       "preview_docs": "https://docs.gitlab.com/ci/review_apps/",
       "feature_name": "Review apps",
       "github": null,
-      "last_verified": "2026-10-26",
+      "last_verified": "2026-12-15",
       "summary": "GitLab CI/CD feature built on dynamic environments: a pipeline job deploys each branch/MR to infrastructure you supply, and GitLab tracks the environment, links it in the MR and runs stop jobs.",
       "summary_short": "Dynamic environment per MR, with stop jobs and auto-stop",
       "facts": {
@@ -2654,7 +2659,7 @@
         "license": {
           "value": "Open core (MIT core, proprietary ee/)",
           "source": "https://gitlab.com/gitlab-org/gitlab/-/raw/master/LICENSE",
-          "quote": "All content that resides under the \"ee/\" directory of this repository, if that directory exists, is licensed under the license defined in \"ee/LICENSE\"."
+          "quote": "All content that resides under the \"ee/\" directory of this repository ... is licensed under the license defined in \"ee/LICENSE\"."
         },
         "pricing": {
           "value": "Available on Free, Premium, Ultimate tiers",

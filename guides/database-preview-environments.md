@@ -48,7 +48,7 @@ Database tools that create per-preview databases by branching, cloning or seedin
 <!-- BEGIN GENERATED: database-tools -->
 | Tool | Engine | How a preview DB is made | Per-PR automation | Runs on |
 | --- | --- | --- | --- | --- |
-| DBLab Engine (Postgres.ai) | Postgres | Thin clone (copy-on-write via ZFS/LVM2) | CI via DB Migration Checker GitHub Action (push-triggered) | Self-hosted (on-prem or cloud) |
+| DBLab Engine (Postgres.ai) | Postgres | Thin clone (copy-on-write via ZFS/LVM2) | CI via DB Migration Checker (GitHub Action, or DBLab API/CLI from any CI) | Self-hosted (on-prem or cloud) or managed DBLab Cloud |
 | Neon | Postgres | Copy-on-write branch (full data or schema-only) | GitHub Actions (create/delete/schema-diff); Vercel integrations | Managed (AWS regions) |
 | PlanetScale | MySQL (Vitess) and Postgres | Schema-only branch; data branch restored from backup | DIY: pscale CLI in GitHub Actions (setup-pscale-action) | Managed; PlanetScale Managed in your AWS/GCP/Azure |
 | Prisma Postgres | Postgres 17 | New empty database per PR, migrated and seeded | GitHub Actions guide; Prisma Compute branch previews | Managed |
@@ -61,24 +61,24 @@ Database tools that create per-preview databases by branching, cloning or seedin
 
 ### DBLab Engine (Postgres.ai)
 
-Open-source engine you run yourself that creates thin, writable copy-on-write clones (ZFS or LVM) of large Postgres databases in seconds, with a CI component for testing migrations against clones.
+Open-source engine (self-hosted, or managed as DBLab Cloud) that creates thin, writable copy-on-write clones (ZFS or LVM) of large Postgres databases in seconds, with a CI component for testing migrations against clones.
 
-[Preview docs](https://postgres.ai/docs/database-lab) · [Website](https://postgres.ai) · [Source](https://github.com/postgres-ai/database-lab-engine) · Last verified 2026-10-26
+[Preview docs](https://postgres.ai/docs/database-lab) · [Website](https://postgres.ai) · [Source](https://github.com/postgres-ai/database-lab-engine) · Last verified 2026-12-15
 
 |  | Value | Evidence |
 | --- | --- | --- |
 | **Engine** | Postgres | “cloning of 10 TiB PostgreSQL database takes less than 2 seconds when a single user is using the DBLab Engine instance” [source](https://postgres.ai/docs/database-lab) |
 | **How a preview DB is made** | Thin clone (copy-on-write via ZFS/LVM2) | “Thin cloning is possible thanks to copy-on-write capabilities provided by either ZFS filesystem or LVM2” [source](https://postgres.ai/docs/database-lab) |
-| **Per-PR automation** | CI via DB Migration Checker GitHub Action (push-triggered) | “a DLE component that enables integration with CI/CD tools to automatically test migrations in CI/CD pipelines” [source](https://postgres.ai/docs/database-lab/db-migration-checker) |
+| **Per-PR automation** | CI via DB Migration Checker (GitHub Action, or DBLab API/CLI from any CI) | “DB Migration Checker runs pending database migrations against an ephemeral full-size DBLab thin clone in CI/CD...Add the Database Lab GitHub Action to your workflow (or call the DBLab API / CLI directly from any CI system).” [source](https://postgres.ai/docs/database-lab/db-migration-checker) |
 | **Cleanup** | Yes, idle clones auto-deleted (configurable) | “Automated deletion of clones after a specified number of minutes of inactivity (configurable)” [source](https://postgres.ai/docs/database-lab) |
-| **Data** | Full-size prod copies; masking/obfuscation options | “Allows setting up dynamic masking rules without actual data changes.” [source](https://postgres.ai/docs/database-lab/masking) |
-| **Runs on** | Self-hosted (on-prem or cloud) | “Works well both on-premises and in clouds.” [source](https://postgres.ai/docs/database-lab) |
+| **Data** | Full-size prod copies; masking/obfuscation options | “If you mask or remove PII once before DBLab creates a snapshot, every developer, CI job, and AI agent clone created from that snapshot gets the masked data.” [source](https://postgres.ai/docs/database-lab/masking) |
+| **Runs on** | Self-hosted (on-prem or cloud) or managed DBLab Cloud | “Works well both on-premises and in clouds.” [source](https://postgres.ai/docs/database-lab) |
 | **License** | Open source (Apache-2.0); paid SE/EE editions | “DBLab Engine is distributed under Apache 2.0 license.” [source](https://postgres.ai/docs/database-lab) |
-| **Pricing** | OSS free; DBLab SE from $62/mo | “Starting at $62/mo” [source](https://postgres.ai/pricing) |
+| **Pricing** | OSS free; DBLab Cloud (managed) from $49/mo + $0.15/GiB-month storage; self-hosted DBLab EE via sales | “You pay a flat monthly compute rate plus...for provisioned storage. For example, a 2 vCPU / 8 GiB instance with 100 GiB storage costs $64 / month...Bring Your Own Cloud (BYOC / self-hosted DBLab EE)” [source](https://postgres.ai/pricing) |
 
 Caveats:
 
-- Clones are aimed at dev/test and CI; the documented migration-checker trigger is a push event, not a PR preview lifecycle (https://postgres.ai/docs/database-lab/db-migration-checker).
+- Clones are aimed at dev/test and CI; the DB Migration Checker runs migrations against an ephemeral clone in CI rather than managing a PR preview lifecycle (https://postgres.ai/docs/database-lab/db-migration-checker).
 - Primary repo is on GitLab (https://gitlab.com/postgres-ai/database-lab); GitHub is a mirror.
 
 <a id="neon"></a>
@@ -138,7 +138,7 @@ Caveats:
 
 Managed Postgres without data branching; previews get a fresh database per PR (GitHub Actions guide) or per Git branch on Prisma Compute, with migrations and seed data applied.
 
-[Preview docs](https://www.prisma.io/docs/guides/integrations/github-actions) · [Website](https://www.prisma.io/postgres) · Last verified 2026-10-26
+[Preview docs](https://www.prisma.io/docs/guides/integrations/github-actions) · [Website](https://www.prisma.io/postgres) · Last verified 2026-12-15
 
 |  | Value | Evidence |
 | --- | --- | --- |
@@ -149,7 +149,7 @@ Managed Postgres without data branching; previews get a fresh database per PR (G
 | **Data** | Seeded only; production data not copied | “its own new database; production data is not copied” [source](https://www.prisma.io/docs/compute/branching) |
 | **Runs on** | Managed | “Prisma Postgres is managed PostgreSQL 17 with PgBouncer pooling on every plan” [source](https://www.prisma.io/docs/postgres) |
 | **License** | Proprietary | Closed-source commercial service; no open-source license is published (inferred). |
-| **Pricing** | Free: 50 DBs, 2 GB; paid billed per operation | “200k operations / month; 2 GB storage; 50 databases” [source](https://www.prisma.io/pricing) |
+| **Pricing** | Free: 50 DBs, 2 GB; paid billed per operation | “The Free plan costs $0 a month, credit card not required, and includes 200k operations a month, 2 GB of storage and 50 databases.” [source](https://www.prisma.io/pricing) |
 
 Caveats:
 
@@ -234,7 +234,7 @@ Caveats:
 
 Open-source Postgres platform (Kubernetes/CloudNativePG-based) with copy-on-write branches; a GitHub App or GitHub Action creates a branch per pull request, with optional anonymised production clones.
 
-[Preview docs](https://xata.io/docs/automations/vercel-github-app) · [Website](https://xata.io) · [Source](https://github.com/xataio/xata) · Last verified 2026-10-26
+[Preview docs](https://xata.io/docs/automations/vercel-github-app) · [Website](https://xata.io) · [Source](https://github.com/xataio/xata) · Last verified 2026-12-15
 
 |  | Value | Evidence |
 | --- | --- | --- |
@@ -243,16 +243,16 @@ Open-source Postgres platform (Kubernetes/CloudNativePG-based) with copy-on-writ
 | **Per-PR automation** | Yes, Xata GitHub App or GitHub Action | “The Xata GitHub App creates a Xata branch for each pull request” [source](https://xata.io/docs/automations/vercel-github-app) |
 | **Cleanup** | Yes, GitHub App deletes branch on PR close | “When the pull request closes, the Xata GitHub App deletes the Xata branch.” [source](https://xata.io/docs/automations/vercel-github-app) |
 | **Data** | Prod clone with built-in anonymisation | “Data masking and anonymization for PostgreSQL dev and testing environments” [source](https://xata.io/postgres-data-masking) |
-| **Runs on** | Managed cloud, BYOC, or self-hosted OSS | “Self-host on your own infrastructure.” [source](https://xata.io/pricing) |
+| **Runs on** | Managed cloud, BYOC, or self-hosted OSS | “Deploy Xata in your own AWS, Azure, or GCP account...We also support bare metal and self-hosted options.” [source](https://xata.io/byoc) |
 | **License** | Open source (Apache-2.0); some features closed | “Xata - Open-source Postgres platform with CoW branching” [source](https://github.com/xataio/xata) |
-| **Pricing** | OSS free; cloud pay-as-you-go, no per-branch fee | “No per-branch fees.” [source](https://xata.io/pricing) |
+| **Pricing** | OSS free (Apache-2.0); cloud pricing not published (contact sales) | “Xata recently joined ClickHouse and we're working on our joint offering. Published pricing no longer applies.” [source](https://xata.io/pricing.md) |
 
 Caveats:
 
 - Xata pivoted from its earlier serverless data platform to a branch-native Postgres platform; the OSS release runs on Kubernetes and the README says it is overkill for a single Postgres instance (https://github.com/xataio/xata).
 - Some multi-tenant security features are kept closed source (https://github.com/xataio/xata).
 - The documented GitHub Action workflow does not show a PR-close deletion step; the GitHub App does delete on close (https://xata.io/docs/automations/ga-pr).
-- Cloud compute from $0.012/hr plus $0.28/GB-month storage; BYOC is quoted (https://xata.io/pricing).
+- Xata announced it is joining ClickHouse (Nov 2026); published cloud pricing was withdrawn and Xata says it will eventually migrate customers to ClickHouse Managed Postgres (https://xata.io/blog/xata-is-joining-clickhouse).
 <!-- END GENERATED: database-tools -->
 
 Several application platforms can also provision or fork a database inside the preview itself. See the "Databases" column in the [platform comparison](../comparisons/preview-environment-platform-comparison.md).

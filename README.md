@@ -8,7 +8,7 @@ A curated list of preview environment platforms, open-source tools, tutorials an
 - **[Examples](#examples):** full-stack previews with a Northflank preview blueprint, plus do-it-yourself setups: a Kubernetes namespace per PR, Argo CD ApplicationSets, GitLab review apps, and a Neon database branch per PR.
 
 <!-- BEGIN GENERATED: last-updated -->
-**Last verified:** 2026-10-26. 31 platforms and tools and 8 database tools, generated from [`data/platforms.json`](data/platforms.json) and [`data/databases.json`](data/databases.json). Every fact links to the vendor's own documentation; anything a vendor doesn't document is marked *not published*, never guessed.
+**Last verified:** 2026-12-15. 31 platforms and tools and 8 database tools, generated from [`data/platforms.json`](data/platforms.json) and [`data/databases.json`](data/databases.json). Every fact links to the vendor's own documentation; anything a vendor doesn't document is marked *not published*, never guessed.
 <!-- END GENERATED: last-updated -->
 
 > **Disclosure:** this list is maintained by [Northflank](https://northflank.com), which offers preview environments. Contributions from all vendors and community members are welcome, and every listing follows the same published [inclusion criteria and methodology](methodology.md). Corrections with an official source are always accepted, see [CONTRIBUTING](CONTRIBUTING.md).
@@ -100,7 +100,7 @@ Platforms that create preview environments on Kubernetes, usually in your own cl
 | [Bunnyshell](comparisons/preview-environment-platform-comparison.md#bunnyshell) | Ephemeral copies of a primary environment per PR on your Kubernetes clusters | Your Kubernetes cluster (AWS, Azure, GCP, DO, private); trial cluster | Container DB per env; seeding guides; Neon branching connector | Yes, on PR close/merge (configurable) |
 | [Okteto](comparisons/preview-environment-platform-comparison.md#okteto) | Preview namespace per PR from an Okteto manifest, run from CI | Self-hosted (Helm) or BYOC (AWS, GCP) | Deployed per preview; volume snapshots to clone data | CI destroys on PR close; GC sleeps 1h, deletes after 7 days |
 | [Qovery](comparisons/preview-environment-platform-comparison.md#qovery) | Clones a blueprint environment per PR on Kubernetes in your cloud account | BYOC (your AWS/GCP/Azure/Scaleway account); BYOK | Cloned or shared per preview; seeding via Lifecycle Jobs | Yes, on PR merge/close; optional inactivity expiry |
-| [Signadot](comparisons/preview-environment-platform-comparison.md#signadot) | Deploys only changed services and routes requests on a shared baseline cluster | Your Kubernetes cluster + managed control plane | Temporary schemas/DBs via resource plugins | CLI teardown on PR close, TTL, or GitHub App label |
+| [Signadot](comparisons/preview-environment-platform-comparison.md#signadot) | Deploys only changed services and routes requests on a shared baseline cluster | Your Kubernetes cluster + managed control plane | Shares baseline DB by default; temporary DB/branch via resource plugins | CLI teardown on PR close, TTL, or GitHub App label |
 | [vCluster Platform (Loft)](comparisons/preview-environment-platform-comparison.md#vcluster-platform) | Virtual Kubernetes cluster per PR, with sleep mode for idle previews | Your clusters; platform self-hosted or vCluster Cloud | not published | CI deletes on PR close/merge; auto-sleep and auto-delete |
 
 ### Frontend platforms
@@ -114,7 +114,7 @@ Hosts whose previews cover static sites, frontend frameworks and serverless func
 | [Cloudflare (Pages + Workers Previews)](comparisons/preview-environment-platform-comparison.md#cloudflare) | Pages preview deployments and Worker Previews per branch/PR | Managed (Cloudflare network) | No auto-provisioned DB; bind D1/KV/R2 per preview manually | Workers: oldest Preview deleted at limit; manual/CI delete. Pages: manual |
 | [Firebase Hosting](comparisons/preview-environment-platform-comparison.md#firebase-hosting) | Temporary preview channels for static sites, using the live backend | Managed (Google/Firebase) | Shared only (real project backend) | Yes, TTL: expires after 7 days by default (max 30) |
 | [Netlify](comparisons/preview-environment-platform-comparison.md#netlify) | Deploy Preview per PR for frontends and functions, with a per-preview database branch | Managed (Netlify cloud) | Yes: Netlify Database branch per preview, copied from production | Deploys auto-deleted after 30 days (90 on paid); not on PR close |
-| [Vercel](comparisons/preview-environment-platform-comparison.md#vercel) | Preview deployment per push/PR for frontends and serverless functions | Managed (Vercel cloud) | Per-preview Neon branch via Marketplace integration | Retention policy: previews deleted after 180 days (Pro) / 30 days (Hobby) |
+| [Vercel](comparisons/preview-environment-platform-comparison.md#vercel) | Preview deployment per push/PR for frontends and serverless functions | Managed (Vercel cloud) | Per-preview Neon branch via Marketplace integration | Retention policy: previews deleted after 30 days (Hobby and Pro) / 180 days (Enterprise) |
 
 ### Self-hosted PaaS
 
@@ -123,7 +123,7 @@ Open-source platforms you run on your own servers, with preview deployments buil
 | Platform | Previews include | Runs on | Databases | Automatic cleanup |
 | --- | --- | --- | --- | --- |
 | [Coolify](comparisons/preview-environment-platform-comparison.md#coolify) | Self-hosted PaaS with per-PR preview deployments of apps and Compose stacks | Self-hosted (free) or Coolify Cloud control plane on your servers | None built in; use non-prod external DBs | Yes, on PR/MR close or merge |
-| [Dokploy](comparisons/preview-environment-platform-comparison.md#dokploy) | Self-hosted PaaS with per-PR preview deployments for GitHub apps | Self-hosted, or Dokploy Cloud managing your servers | not published | Yes, on PR close/merge |
+| [Dokploy](comparisons/preview-environment-platform-comparison.md#dokploy) | Self-hosted PaaS with per-PR preview deployments for GitHub apps | Self-hosted; Dokploy Connect (hosted dashboard, your servers); or Dokploy Cloud (hosted dashboard, server included) | not published | Yes, on PR close/merge |
 <!-- END GENERATED: platforms-overview -->
 
 ## Open-source tools
@@ -139,7 +139,7 @@ Building blocks you combine with your own CI and infrastructure. Self-hosted pla
 - [Laravel Harbor](https://laravel-harbor.com/docs/introduction/): Per-PR Laravel site and database on a Laravel Forge server ([Source](https://github.com/mehrancodes/laravel-harbor) · Open source, MIT)
 - [pr-preview-action](https://github.com/rossjrw/pr-preview-action): GitHub Action that deploys static-site previews per PR to GitHub Pages (Open source, MIT)
 - [PullPreview](https://github.com/pullpreview/action): GitHub Action that runs a labelled PR on a VM in your AWS Lightsail or Hetzner account ([Source](https://github.com/pullpreview/action) · Source-available (Prosperity Public License 3.0.0))
-- [vCluster](https://www.vcluster.com/docs/vcluster/third-party-integrations/github-actions/preview-environments): Open-source virtual Kubernetes clusters, usable as one cluster per PR ([Source](https://github.com/loft-sh/vcluster) · Open source, Apache-2.0 (Platform is commercial))
+- [vCluster](https://www.vcluster.com/docs/vcluster/integrations/gitops-cicd/github-actions/preview-environments): Open-source virtual Kubernetes clusters, usable as one cluster per PR ([Source](https://github.com/loft-sh/vcluster) · Open source, Apache-2.0 (Platform is commercial))
 <!-- END GENERATED: tools:open-source-tool -->
 
 ## CI/CD-native features
@@ -159,7 +159,7 @@ Tools that give each preview its own database, by copy-on-write branching, thin 
 <!-- BEGIN GENERATED: database-overview -->
 | Tool | Engine | How a preview DB is made | Per-PR automation | Runs on |
 | --- | --- | --- | --- | --- |
-| [DBLab Engine (Postgres.ai)](guides/database-preview-environments.md#dblab-engine) | Postgres | Thin clone (copy-on-write via ZFS/LVM2) | CI via DB Migration Checker GitHub Action (push-triggered) | Self-hosted (on-prem or cloud) |
+| [DBLab Engine (Postgres.ai)](guides/database-preview-environments.md#dblab-engine) | Postgres | Thin clone (copy-on-write via ZFS/LVM2) | CI via DB Migration Checker (GitHub Action, or DBLab API/CLI from any CI) | Self-hosted (on-prem or cloud) or managed DBLab Cloud |
 | [Neon](guides/database-preview-environments.md#neon) | Postgres | Copy-on-write branch (full data or schema-only) | GitHub Actions (create/delete/schema-diff); Vercel integrations | Managed (AWS regions) |
 | [PlanetScale](guides/database-preview-environments.md#planetscale) | MySQL (Vitess) and Postgres | Schema-only branch; data branch restored from backup | DIY: pscale CLI in GitHub Actions (setup-pscale-action) | Managed; PlanetScale Managed in your AWS/GCP/Azure |
 | [Prisma Postgres](guides/database-preview-environments.md#prisma-postgres) | Postgres 17 | New empty database per PR, migrated and seeded | GitHub Actions guide; Prisma Compute branch previews | Managed |
